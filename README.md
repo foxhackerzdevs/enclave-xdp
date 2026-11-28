@@ -30,7 +30,7 @@ If a rogue container or compromised inference workload attempts to:
 
 | Layer | Security Perimeter | Implementation / Tool |
 | :--- | :--- | :--- |
-| **Layer 1** | **Silicon Root of Trust & Boot** | NVIDIA GPU Silicon RoT + SPDM Remote Attestation |
+| **Layer 1** | **Silicon Root of Trust & Boot** | [**`spdm-attest`**](https://github.com/foxhackerzdevs/spdm-attest) *(PCIe SPDM 1.2/1.3 Quote & DICE Validator)* |
 | **Layer 2** | **Memory & Interconnect** | CPU-to-GPU TEE Boundary + 5th-Gen NVLink Line-Rate Encryption |
 | **Layer 3** | **Fabric & Network Boundary** | **`enclave-xdp`** *(XDP Driver Hook + RoCEv2 BTH Opcode & Egress LPM Trie)* |
 | **Layer 4** | **Model Weight Integrity** | [**`stverify`**](https://github.com/foxhackerzdevs/stverify) *(Pre-Load Safetensors Ed25519 Verification)* |
