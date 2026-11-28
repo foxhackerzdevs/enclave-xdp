@@ -181,7 +181,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("enclave-xdp v0.1.0 — Fox Hackerz Layer 3 RoCEv2 & Egress Guard")
+		fmt.Println("enclave-xdp v0.1.1 — Fox Hackerz Layer 3 RoCEv2 & Egress Guard")
 		return
 	}
 
