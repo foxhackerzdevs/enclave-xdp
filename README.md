@@ -192,6 +192,12 @@ When an anomaly or unauthorized egress packet is dropped, `enclave-xdp` outputs 
 
 ## Kubernetes DaemonSet Deployment
 
+Pre-built multi-arch container images are published to GitHub Container Registry ([`ghcr.io/foxhackerzdevs/enclave-xdp`](https://github.com/foxhackerzdevs/enclave-xdp/pkgs/container/enclave-xdp)):
+
+```bash
+docker pull ghcr.io/foxhackerzdevs/enclave-xdp:latest
+```
+
 Deploy `enclave-xdp` as a privileged DaemonSet across all GPU nodes:
 
 ```bash
