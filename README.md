@@ -214,7 +214,8 @@ enclave-xdp/
 ├── cmd/
 │   └── enclave-xdp/
 │       ├── main.go           # Cilium/ebpf loader, ringbuf consumer, JSON/Prometheus server
-│       └── main_test.go      # Unit tests for LPM CIDR parsing and RoCEv2 decoding
+│       ├── main_test.go      # Unit tests for LPM CIDR parsing and RoCEv2 decoding
+│       └── bench_test.go     # BPF_PROG_TEST_RUN kernel packet-rate & userspace benchmarks
 ├── deploy/
 │   └── k8s-enclave-xdp-daemonset.yaml # Production Kubernetes DaemonSet manifest
 ├── Dockerfile                # Multi-stage container build
@@ -224,6 +225,25 @@ enclave-xdp/
 ├── LICENSE                   # MIT License
 └── README.md                 # Technical architecture documentation
 ```
+
+---
+
+## Benchmarks
+
+`enclave-xdp` includes both userspace Go microbenchmarks and in-kernel **`BPF_PROG_TEST_RUN`** packet-rate benchmarks in [`cmd/enclave-xdp/bench_test.go`](./cmd/enclave-xdp/bench_test.go):
+
+```bash
+# Run userspace benchmarks anywhere
+go test -v -bench=. -benchmem ./cmd/enclave-xdp
+
+# Run in-kernel BPF_PROG_TEST_RUN packet benchmarks on Linux (requires compiled bpf/enclave_xdp.o and CAP_BPF/root)
+make bpf && sudo go test -v -bench=BenchmarkXDP -benchmem ./cmd/enclave-xdp
+```
+
+Userspace results (AMD Ryzen 3 7330U):
+- `BenchmarkFormatRoceOpcode`: **`16.61 ns/op`** (`0 B/op`, `0 allocs/op`)
+- `BenchmarkParseCIDRToLPM`: **`3453 ns/op`** (`72 B/op`, `4 allocs/op`)
+- `BenchmarkJSONAlertSerialization`: **`21.8 µs/op`** (`480 B/op`, `2 allocs/op`)
 
 ---
 
